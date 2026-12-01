@@ -1,0 +1,51 @@
+{
+  "name": "elizaos-plugin-vet402-check",
+  "version": "0.1.0",
+  "description": "Keyless elizaOS action: vet402 delivery check before x402 payment (fail-open; BLOCK only stops).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./check": {
+      "types": "./dist/vet402-check.d.ts",
+      "import": "./dist/vet402-check.js"
+    }
+  },
+  "files": [
+    "dist",
+    "elizaos.plugin.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "elizaos",
+    "x402",
+    "vet402",
+    "preflight",
+    "delivery",
+    "payments"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vet402/elizaos-plugin-vet402-check"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "2.0.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

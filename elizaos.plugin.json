@@ -1,0 +1,25 @@
+{
+  "id": "vet402-x402-check",
+  "name": "vet402 x402 delivery check",
+  "description": "One keyless action that queries vet402's free check API before an x402 payment. Fail-open on errors; only BLOCK stops the flow. No signing, keys, or auto-spend.",
+  "version": "0.1.0",
+  "kind": "plugin",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "VET402_CHECK_BASE": {
+        "type": "string",
+        "description": "Override check API base (default https://vet402.com/api/v1/check)"
+      }
+    },
+    "additionalProperties": false
+  },
+  "actions": ["VET402_CHECK_X402_URL"],
+  "requiredSecrets": [],
+  "optionalSecrets": [],
+  "author": "vet402",
+  "homepage": "https://github.com/vet402/elizaos-plugin-vet402-check",
+  "repository": "https://github.com/vet402/elizaos-plugin-vet402-check",
+  "license": "MIT",
+  "keywords": ["elizaos", "x402", "vet402", "preflight", "delivery", "spend-guard"]
+}
