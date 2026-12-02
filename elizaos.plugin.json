@@ -2,7 +2,7 @@
   "id": "vet402-x402-check",
   "name": "vet402 x402 delivery check",
   "description": "One keyless action that queries vet402's free check API before an x402 payment. Fail-open on errors; only BLOCK stops the flow. No signing, keys, or auto-spend.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "kind": "plugin",
   "configSchema": {
     "type": "object",

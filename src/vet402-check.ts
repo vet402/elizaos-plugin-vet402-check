@@ -4,6 +4,7 @@
 
 export const DEFAULT_VET402_CHECK = "https://vet402.com/api/v1/check";
 const TIMEOUT_MS = 15_000;
+const USER_AGENT = "elizaos-plugin-vet402-check/0.1.1";
 
 export type Vet402Recommendation = "ALLOW" | "WARN" | "BLOCK";
 
@@ -64,7 +65,10 @@ export async function fetchVet402Check(
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
-    const res = await fetchImpl(checkUrl.toString(), { signal: controller.signal });
+    const res = await fetchImpl(checkUrl.toString(), {
+      headers: { "User-Agent": USER_AGENT },
+      signal: controller.signal,
+    });
     const text = await res.text();
     let body: Vet402CheckBody;
     try {
@@ -102,4 +106,11 @@ export async function fetchVet402Check(
 
 export function shouldStopPayment(result: Vet402CheckResult): boolean {
   return result.recommendation === "BLOCK";
+}
+
+export function formatUncheckedMessage(result: Vet402CheckResult, url: string): string {
+  if (result.error === "missing_recommendation" && result.body?.not_in_catalog === true) {
+    return `vet402 has no record of this URL; proceeding (fail-open). URL: ${url}`;
+  }
+  return `vet402 check unavailable (${result.error}); proceeding (fail-open). URL: ${url}`;
 }

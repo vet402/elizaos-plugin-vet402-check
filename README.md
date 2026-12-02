@@ -11,7 +11,7 @@ Before an agent pays an **x402** HTTP endpoint, action **`VET402_CHECK_X402_URL`
 | **ALLOW** | Report success; payment decisions stay with the wallet / caller. |
 | **WARN** | Report evidence; suggest showing the user before payment. |
 | **BLOCK** | Action fails; do not pay this URL. |
-| API down / timeout / missing recommendation | **Fail-open** — report and allow the caller to proceed. |
+| API down / timeout / missing recommendation | **Fail-open** — report and allow the caller to proceed. A URL with no record is reported as "no record". |
 
 No private keys, no signing, no automatic spend. This does not imply elizaOS core approval of spending (see maintainer note on registry validation vs transaction safety).
 
@@ -35,6 +35,8 @@ export const character = {
 ```
 
 Optional setting: `VET402_CHECK_BASE` to override the check API URL (default `https://vet402.com/api/v1/check`).
+
+Requests to the check API send the User-Agent `elizaos-plugin-vet402-check/<version>`.
 
 ## CLI-style check (no agent)
 

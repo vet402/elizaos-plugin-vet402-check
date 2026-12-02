@@ -4,6 +4,7 @@ import {
   recommendationFromBody,
   formatCheckSummary,
   fetchVet402Check,
+  formatUncheckedMessage,
   shouldStopPayment,
 } from "../dist/vet402-check.js";
 
@@ -52,4 +53,26 @@ test("fetchVet402Check: parses BLOCK", async () => {
   const result = await fetchVet402Check("https://example.test/x", { fetchImpl });
   assert.equal(result.recommendation, "BLOCK");
   assert.equal(shouldStopPayment(result), true);
+});
+
+test("fetchVet402Check: names itself in User-Agent", async () => {
+  let headers;
+  const fetchImpl = async (_url, init) => {
+    headers = init.headers;
+    return { ok: true, status: 200, text: async () => '{"recommendation":"ALLOW"}' };
+  };
+  await fetchVet402Check("https://example.test/x", { fetchImpl });
+  assert.match(headers["User-Agent"], /^elizaos-plugin-vet402-check\/\d+\.\d+\.\d+$/);
+});
+
+test("formatUncheckedMessage: no record is not reported as unavailable", async () => {
+  const fetchImpl = async () => ({
+    ok: true,
+    status: 200,
+    text: async () => '{"recommendation":null,"not_in_catalog":true}',
+  });
+  const result = await fetchVet402Check("https://example.test/x", { fetchImpl });
+  assert.equal(result.failOpen, true);
+  assert.match(formatUncheckedMessage(result, "u"), /no record of this URL/);
+  assert.match(formatUncheckedMessage({ ok: false, failOpen: true, error: "timeout" }, "u"), /unavailable \(timeout\)/);
 });

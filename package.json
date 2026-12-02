@@ -1,6 +1,6 @@
 {
   "name": "elizaos-plugin-vet402-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keyless elizaOS action: vet402 delivery check before x402 payment (fail-open; BLOCK only stops).",
   "type": "module",
   "main": "./dist/index.js",

@@ -3,6 +3,7 @@ import {
   DEFAULT_VET402_CHECK,
   fetchVet402Check,
   formatCheckSummary,
+  formatUncheckedMessage,
   shouldStopPayment,
 } from "./vet402-check.js";
 
@@ -46,8 +47,7 @@ export const vet402CheckAction: Action = {
     const result = await fetchVet402Check(url, { checkBase });
 
     if (result.failOpen && result.error) {
-      const msg =
-        `vet402 check unavailable (${result.error}); proceeding (fail-open). URL: ${url}`;
+      const msg = formatUncheckedMessage(result, url);
       await callback?.({ text: msg, source: message.content?.source });
       return {
         success: true,
